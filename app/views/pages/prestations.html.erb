@@ -1,0 +1,171 @@
+<% content_for :title, "Nos Prestations — Gospel Love Life" %>
+
+<main class="pb-24">
+  <!-- Hero -->
+  <section class="relative pt-32 pb-20 px-5 md:px-margin-desktop overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/2 -left-24 w-64 h-64 bg-secondary/10 rounded-full blur-[100px]"></div>
+    <div class="max-w-max-width mx-auto text-center relative z-10">
+      <span class="font-label-md text-label-md text-secondary uppercase tracking-[0.2em] mb-4 block">Divine Excellence in Sound</span>
+      <h1 class="font-display-lg text-headline-lg md:text-display-lg mb-6 leading-tight">
+        Elevate Your Sacred Moments with<br/>
+        <span class="mauve-gradient-text italic font-medium">Gospel Love Life</span>
+      </h1>
+      <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+        Experience the ethereal power of gospel music curated for life's most precious celebrations.
+      </p>
+    </div>
+  </section>
+
+  <!-- Bento Grid -->
+  <div class="max-w-max-width mx-auto px-5 md:px-margin-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+
+      <!-- Weddings — large -->
+      <div class="md:col-span-8 glass-card rounded-xl overflow-hidden group cursor-pointer">
+        <div class="relative h-[400px]">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+               alt="Mariage Gospel choir"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhhpXnx_Q03fzCJ3mjYsE5EYnNV8Nwkc6f4rubJ24PO99xR-qQmUzOVgB-MELhP40V3CwcNjpyJfEZfeU1zk2tZq81PpgsidjQ42n0eTv0VmipEhbtwu-utGWFlLwtbUEgCuVO4feB53biuoON-tixm2t3XiJ5aRt6jLaBPwOknf0dqZh4jh8YYc2m_NaTTVxDHfFwh7fkfjOeO0sSDfpLxnsemwuz1IbN9nbKPtYDtAP_Cpnx4zX1ausYuFpz-kYaarpb-1uYtA"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 text-white">
+            <span class="font-label-md text-primary-fixed-dim uppercase tracking-widest mb-2 block">Premium Experience</span>
+            <h2 class="font-headline-lg text-3xl mb-4">Mariages &amp; Cérémonies</h2>
+            <p class="font-body-md opacity-90 max-w-lg mb-6">Créez une atmosphère inoubliable d'amour et de connexion spirituelle lors de vos vœux. Notre chœur spécialisé apporte des harmonies bouleversantes à votre plus beau jour.</p>
+            <%= link_to contact_path, class: "inline-flex items-center gap-2 mauve-gradient-bg text-white px-8 py-3 rounded-full font-label-md shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all cursor-pointer" do %>
+              Réserver <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cocktails — small -->
+      <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col justify-between group cursor-pointer">
+        <div>
+          <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-on-secondary-fixed-variant">local_bar</span>
+          </div>
+          <h2 class="font-headline-lg text-2xl mb-4">Cocktails Dinatoires</h2>
+          <p class="font-body-md text-on-surface-variant mb-6">Des arrangements gospel jazzy sophistiqués qui offrent un cadre parfait pour le networking et la célébration. Pure élégance en chaque note.</p>
+        </div>
+        <div class="space-y-6">
+          <div class="h-32 rounded-lg overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 alt="Piano lounge mauve"
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7KCgZ_CS-lqXoZ8GyaUDMvOGfabO18P7bIf7F88lclowbJcRE5jfUDCcx2LM5yP-Mn0N45SSurrqNJfM3LMswg3nh13ktyl-RzT6_9yz0lLg-df8IgBG5O9vw_JLJb6mpo7wxinmETiNzLLv8ZOSvPQNIb2X8P07rKNqgABvqlbd3BFvLGWbAPQA8MvtwVapw0iU7XfCfERfJnsuPLLRkcxCvGB0-M0QJqe1kr7jUZFncO3lS5RSjN2U9vdnU_MYuMb9ifljBqw"/>
+          </div>
+          <%= link_to contact_path, class: "block w-full border border-outline-variant text-primary text-center px-6 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all cursor-pointer" do %>
+            Réserver
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Concerts — small -->
+      <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col justify-between group cursor-pointer">
+        <div>
+          <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-on-primary-fixed-variant">theater_comedy</span>
+          </div>
+          <h2 class="font-headline-lg text-2xl mb-4">Concerts Publics</h2>
+          <p class="font-body-md text-on-surface-variant mb-6">Des performances haute énergie et transformatrices pour festivals et événements culturels. Un voyage sonore qui meut l'âme et le corps.</p>
+        </div>
+        <div class="space-y-6">
+          <div class="h-32 rounded-lg overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 alt="Concert chœur gospel"
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA_t9RoVrYKM7iPkR-TPKgtep7qZZmEXIZsEJTjJF25elrfdqfhKR0L7K78W4mxM2kORsrrg-SSChzZrSquqyo4jfQLY2k-afCk7aEuzg3DoJxeMuhyMmo-Utz4hVp2y9hwrvkAVTLD8ySTZ6FGp3yoIBGznO5LNHguWTdGC4jD9mBlUId2j5Z7zLcKRyDW0Tf4pNxqnP1EsEK8XY-wLXFkHDvvFfsgF4vwO6pCDWeNt_8dsBPDxThyhPJGS6M4zc4rOtbaI_7Dg"/>
+          </div>
+          <%= link_to contact_path, class: "block w-full border border-outline-variant text-primary text-center px-6 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all cursor-pointer" do %>
+            Réserver
+          <% end %>
+        </div>
+      </div>
+
+      <!-- DJ Live Set — large -->
+      <div class="md:col-span-8 glass-card rounded-xl overflow-hidden group cursor-pointer">
+        <div class="relative h-[400px] flex items-center">
+          <div class="absolute inset-0 bg-surface-container-high/40"></div>
+          <div class="grid md:grid-cols-2 w-full relative z-10">
+            <div class="p-8 md:p-12">
+              <span class="font-label-md text-secondary uppercase tracking-widest mb-2 block">Modern Fusion</span>
+              <h2 class="font-headline-lg text-3xl mb-4">DJ Live Set</h2>
+              <p class="font-body-md text-on-surface-variant mb-8">La fusion ultime de beats électroniques et de voix gospel live. Une expérience spirituelle moderne pour soirées haut de gamme et célébrations corporate qui veulent quelque chose de vraiment unique.</p>
+              <%= link_to contact_path, class: "inline-block mauve-gradient-bg text-white px-8 py-3 rounded-full font-label-md shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all cursor-pointer" do %>
+                Réserver un Espace
+              <% end %>
+            </div>
+            <div class="hidden md:block relative px-8">
+              <div class="w-full h-full rounded-2xl overflow-hidden shadow-2xl shadow-primary/10">
+                <img class="w-full h-64 object-cover"
+                     alt="Studio DJ mauve"
+                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVUwbpAVSHnCFhDoIDulc1AfagDwKdnpo481P2uzkDC0TPkFLmTaVnfiD28huspsbEAcFxCZk5uNiiNDGUmCXW7UT0_j5HQujMlaFjnmwWP1EMPb1flwlxLnx9nu1zR_ySxu40PyCJ3-Pmvw0sAVaDpsPzFTOyoKJslyBeZq9MChCTR9pqhFQx6M9N_3G3RWEzYTufoJ7KRsPOQ4d5WRl8-OgLqeIAo2HeBWOgqGH8bMAG0sWKwaTNi-rd1CVTlO6wTSQmDn0zug"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Obsèques — card supplémentaire -->
+      <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col gap-6 cursor-pointer hover:-translate-y-1 transition-transform">
+        <div class="w-12 h-12 rounded-full bg-outline-variant/40 flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface-variant">sentiment_calm</span>
+        </div>
+        <div>
+          <h2 class="font-headline-lg text-2xl mb-3">Obsèques</h2>
+          <p class="font-body-md text-on-surface-variant">Un accompagnement dignifié, respectueux et profondément émouvant pour honorer la mémoire d'un être cher avec la grâce du gospel.</p>
+        </div>
+        <%= link_to contact_path, class: "mt-auto inline-block w-full border border-outline-variant text-primary text-center px-6 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all cursor-pointer" do %>
+          Nous contacter
+        <% end %>
+      </div>
+
+      <!-- Noël & Animations — card supplémentaire -->
+      <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col gap-6 cursor-pointer hover:-translate-y-1 transition-transform">
+        <div class="w-12 h-12 rounded-full bg-tertiary-fixed/50 flex items-center justify-center">
+          <span class="material-symbols-outlined text-tertiary">celebration</span>
+        </div>
+        <div>
+          <h2 class="font-headline-lg text-2xl mb-3">Noël &amp; Animations</h2>
+          <p class="font-body-md text-on-surface-variant">Illuminez vos fêtes de Noël et animations commerciales avec la magie du gospel. Une présence lumineuse pour vos espaces publics et privés.</p>
+        </div>
+        <%= link_to contact_path, class: "mt-auto inline-block w-full border border-outline-variant text-primary text-center px-6 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all cursor-pointer" do %>
+          Nous contacter
+        <% end %>
+      </div>
+
+      <!-- Studio & Tournages — card supplémentaire -->
+      <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col gap-6 cursor-pointer hover:-translate-y-1 transition-transform">
+        <div class="w-12 h-12 rounded-full bg-secondary-fixed/50 flex items-center justify-center">
+          <span class="material-symbols-outlined text-secondary">mic_external_on</span>
+        </div>
+        <div>
+          <h2 class="font-headline-lg text-2xl mb-3">Studio &amp; Tournages</h2>
+          <p class="font-body-md text-on-surface-variant">Enregistrements en studio, backing vocals, bandes originales pour films et publicités. Une dimension éthérée pour vos créations audiovisuelles.</p>
+        </div>
+        <%= link_to contact_path, class: "mt-auto inline-block w-full border border-outline-variant text-primary text-center px-6 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all cursor-pointer" do %>
+          Nous contacter
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote CTA -->
+  <section class="py-20 bg-surface-container-low/50 relative mt-16">
+    <div class="max-w-max-width mx-auto px-5 md:px-margin-desktop text-center">
+      <div class="inline-block p-4 rounded-full bg-white mb-8 shadow-sm">
+        <span class="material-symbols-outlined text-primary text-4xl">mic_external_on</span>
+      </div>
+      <h2 class="font-display-lg text-headline-lg md:text-display-lg mb-6 italic">
+        "Where sound meets the soul,<br/>divine moments are born."
+      </h2>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+        <%= link_to contact_path, class: "mauve-gradient-bg text-white px-10 py-4 rounded-full font-label-md shadow-xl shadow-primary/20 hover:scale-105 transition-transform active:scale-95 cursor-pointer" do %>
+          Demande personnalisée
+        <% end %>
+        <%= link_to videos_path, class: "text-on-surface hover:text-primary px-10 py-4 font-label-md transition-colors flex items-center gap-2 cursor-pointer" do %>
+          Voir le Portfolio <span class="material-symbols-outlined">videocam</span>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</main>

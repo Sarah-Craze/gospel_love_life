@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8"/>
+  <title><%= content_for(:title) || "Gospel Love Life" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8127cf",
+            "on-primary": "#ffffff",
+            "primary-container": "#9c48ea",
+            "on-primary-container": "#fffbff",
+            "primary-fixed": "#f0dbff",
+            "primary-fixed-dim": "#ddb7ff",
+            "on-primary-fixed": "#2c0051",
+            "on-primary-fixed-variant": "#6900b3",
+            "secondary": "#b4136d",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#fd56a7",
+            "on-secondary-container": "#600037",
+            "secondary-fixed": "#ffd9e4",
+            "secondary-fixed-dim": "#ffb0cd",
+            "on-secondary-fixed": "#3e0022",
+            "on-secondary-fixed-variant": "#8c0053",
+            "tertiary": "#4648d4",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#6063ee",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed": "#e1e0ff",
+            "tertiary-fixed-dim": "#c0c1ff",
+            "on-tertiary-fixed": "#07006c",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "surface": "#fbf8fd",
+            "surface-dim": "#dbd9de",
+            "surface-bright": "#fbf8fd",
+            "surface-variant": "#e4e1e6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f5f2f7",
+            "surface-container": "#f0edf2",
+            "surface-container-high": "#eae7ec",
+            "surface-container-highest": "#e4e1e6",
+            "surface-tint": "#842bd2",
+            "on-surface": "#1b1b1f",
+            "on-surface-variant": "#4d4354",
+            "inverse-surface": "#303034",
+            "inverse-on-surface": "#f2f0f5",
+            "inverse-primary": "#ddb7ff",
+            "background": "#fbf8fd",
+            "on-background": "#1b1b1f",
+            "outline": "#7e7385",
+            "outline-variant": "#cfc2d6",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+          },
+          spacing: {
+            "unit": "8px", "gutter": "24px",
+            "margin-desktop": "64px", "margin-mobile": "20px", "max-width": "1200px"
+          },
+          fontFamily: {
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Newsreader"],
+            "display-lg": ["Newsreader"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "label-md":  ["14px", {lineHeight:"20px", letterSpacing:"0.05em", fontWeight:"600"}],
+            "headline-lg": ["32px", {lineHeight:"40px", fontWeight:"500"}],
+            "display-lg":  ["48px", {lineHeight:"56px", letterSpacing:"-0.02em", fontWeight:"400"}],
+            "body-lg": ["18px", {lineHeight:"28px", fontWeight:"400"}],
+            "body-md": ["16px", {lineHeight:"24px", fontWeight:"400"}]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #fbf8fd; overflow-x: hidden; min-height: max(884px, 100dvh); }
+    .glass-card {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 10px 30px -10px rgba(168,85,247,0.08);
+    }
+    .mauve-gradient-bg { background: linear-gradient(135deg, #8127cf 0%, #b4136d 100%); }
+    .mauve-gradient-text {
+      background: linear-gradient(135deg, #8127cf 0%, #b4136d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .mauve-halo {
+      position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+      filter: blur(60px); z-index: -1; pointer-events: none;
+    }
+    .light-leak { background: linear-gradient(90deg, transparent, rgba(207,194,214,0.3), transparent); }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    #nav-drawer { transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+    #nav-drawer.open { transform: translateX(0); }
+    #nav-overlay { transition: opacity 0.4s ease; }
+    .page-transition { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .page-transition { animation: none; } }
+  </style>
+</head>
+
+<body class="font-body-md text-on-background">
+
+  <%# Background halos %>
+  <div class="mauve-halo top-[-10%] left-[-10%] fixed"></div>
+  <div class="mauve-halo bottom-[-10%] right-[-10%] fixed"></div>
+
+  <%# Navigation Drawer (mobile slide-out) %>
+  <div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity" id="nav-overlay"></div>
+  <aside class="fixed top-0 right-0 h-full w-[320px] bg-surface z-[70] translate-x-full shadow-2xl flex flex-col" id="nav-drawer">
+    <div class="p-8 flex justify-between items-center border-b border-outline-variant/30">
+      <h2 class="font-display-lg text-2xl text-primary uppercase">Menu</h2>
+      <button class="p-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="toggleMenu()">
+        <span class="material-symbols-outlined text-3xl">close</span>
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto py-8 px-8">
+      <ul class="space-y-1">
+        <% [
+          ["Accueil",                root_path,           "home"],
+          ["Nos Prestations",        prestations_path,    "music_note"],
+          ["Témoignages",            temoignages_path,    "format_quote"],
+          ["Vidéos & Live",          videos_path,         "videocam"],
+          ["Contact",                contact_path,        "mail"],
+        ].each do |label, path, icon| %>
+          <%= link_to path,
+                class: "flex items-center gap-3 font-label-md text-label-md py-3 px-4 rounded-xl transition-all cursor-pointer #{current_page?(path) ? 'text-primary bg-primary/5 font-bold' : 'text-on-surface hover:text-primary hover:bg-primary/5'}" do %>
+            <span class="material-symbols-outlined text-xl"><%= icon %></span>
+            <%= label %>
+          <% end %>
+        <% end %>
+        <li class="pt-4 border-t border-outline-variant/30 mt-4">
+          <a href="#" class="flex items-center gap-3 font-label-md text-label-md py-3 px-4 rounded-xl text-secondary hover:bg-secondary/5 transition-all cursor-pointer font-bold">
+            <span class="material-symbols-outlined text-xl">shopping_bag</span>
+            Boutique
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="p-8 border-t border-outline-variant/30">
+      <p class="font-label-md text-xs text-on-surface-variant text-center">© 2024 Gospel Love Life<br/>Divine Excellence in Sound</p>
+    </div>
+  </aside>
+
+  <%# Fixed Header %>
+  <header class="fixed top-0 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5">
+    <div class="flex items-center justify-between px-5 md:px-margin-desktop h-20 max-w-max-width mx-auto">
+      <%= link_to root_path, class: "flex items-center gap-2 cursor-pointer" do %>
+        <span class="material-symbols-outlined text-primary text-3xl">church</span>
+        <span class="font-display-lg text-xl md:text-2xl tracking-widest text-primary uppercase">Gospel Love Life</span>
+      <% end %>
+
+      <nav class="hidden xl:flex items-center gap-6">
+        <% [
+          ["Accueil",          root_path],
+          ["Prestations",      prestations_path],
+          ["Témoignages",      temoignages_path],
+          ["Vidéos & Live",    videos_path],
+          ["Contact",          contact_path],
+        ].each do |label, path| %>
+          <%= link_to label, path,
+                class: "font-label-md text-label-md transition-colors duration-200 cursor-pointer #{current_page?(path) ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-secondary'}" %>
+        <% end %>
+      </nav>
+
+      <button class="flex items-center gap-2 text-primary transition-all active:scale-95 cursor-pointer" onclick="toggleMenu()">
+        <span class="hidden md:inline font-label-md text-label-md uppercase tracking-wider">Menu</span>
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <%# Page Content %>
+  <div class="page-transition">
+    <%= yield %>
+  </div>
+
+  <%# Shared Footer %>
+  <footer class="w-full py-gutter bg-surface-container-highest border-t border-outline-variant/30 mb-20 md:mb-0">
+    <div class="flex flex-col md:flex-row justify-between items-center px-5 md:px-margin-desktop max-w-max-width mx-auto gap-8">
+      <div class="flex flex-col gap-2 text-center md:text-left">
+        <div class="flex items-center gap-2 justify-center md:justify-start">
+          <span class="material-symbols-outlined text-primary">church</span>
+          <span class="font-headline-lg text-headline-lg text-on-surface uppercase">Gospel Love Life</span>
+        </div>
+        <p class="font-label-md text-label-md text-on-surface-variant">© 2024 Gospel Love Life Agency. Divine Excellence in Sound.</p>
+      </div>
+      <nav class="flex flex-wrap justify-center gap-6">
+        <a href="https://www.instagram.com/gospel_love_life/" target="_blank" rel="noopener noreferrer" class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all cursor-pointer">Instagram</a>
+        <a href="#" class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all cursor-pointer">YouTube</a>
+        <a href="https://www.facebook.com/GospelLoveLife" target="_blank" rel="noopener noreferrer" class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all cursor-pointer">Facebook</a>
+        <%= link_to "Contact", contact_path, class: "font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all cursor-pointer" %>
+        <a href="#" class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all cursor-pointer font-bold text-secondary">Boutique</a>
+      </nav>
+    </div>
+  </footer>
+
+  <%# Mobile Bottom Navigation %>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 h-20 bg-surface/90 backdrop-blur-2xl flex justify-around items-center px-4 z-50 border-t border-primary/5">
+    <%= link_to root_path, class: "flex flex-col items-center gap-1 cursor-pointer #{current_page?(root_path) ? 'text-primary' : 'text-on-surface-variant'}" do %>
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' <%= current_page?(root_path) ? '1' : '0' %>">home</span>
+      <span class="text-[10px] <%= current_page?(root_path) ? 'font-bold' : '' %>">Accueil</span>
+    <% end %>
+    <%= link_to prestations_path, class: "flex flex-col items-center gap-1 cursor-pointer #{current_page?(prestations_path) ? 'text-primary' : 'text-on-surface-variant'}" do %>
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' <%= current_page?(prestations_path) ? '1' : '0' %>">music_note</span>
+      <span class="text-[10px] <%= current_page?(prestations_path) ? 'font-bold' : '' %>">Prestations</span>
+    <% end %>
+    <%= link_to videos_path, class: "flex flex-col items-center gap-1 cursor-pointer #{current_page?(videos_path) ? 'text-primary' : 'text-on-surface-variant'}" do %>
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' <%= current_page?(videos_path) ? '1' : '0' %>">videocam</span>
+      <span class="text-[10px] <%= current_page?(videos_path) ? 'font-bold' : '' %>">Vidéos</span>
+    <% end %>
+    <button class="flex flex-col items-center gap-1 text-on-surface-variant cursor-pointer" onclick="toggleMenu()">
+      <span class="material-symbols-outlined">menu</span>
+      <span class="text-[10px]">Menu</span>
+    </button>
+  </nav>
+
+  <%# Floating Action Button %>
+  <button class="fixed right-6 bottom-24 md:bottom-12 z-50 w-16 h-16 rounded-full mauve-gradient-bg text-white shadow-xl shadow-primary/30 flex items-center justify-center active:scale-90 hover:scale-110 transition-transform cursor-pointer" title="Réserver">
+    <span class="material-symbols-outlined text-3xl">calendar_month</span>
+  </button>
+
+  <script>
+    function toggleMenu() {
+      const drawer = document.getElementById('nav-drawer');
+      const overlay = document.getElementById('nav-overlay');
+      if (drawer.classList.contains('translate-x-full')) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => { overlay.classList.add('opacity-100'); drawer.classList.add('open'); drawer.classList.remove('translate-x-full'); }, 10);
+      } else {
+        overlay.classList.remove('opacity-100');
+        drawer.classList.remove('open');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => { overlay.classList.add('hidden'); }, 400);
+      }
+    }
+    document.getElementById('nav-overlay').addEventListener('click', toggleMenu);
+  </script>
+</body>
+</html>

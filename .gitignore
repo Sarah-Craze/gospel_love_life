@@ -1,0 +1,37 @@
+# Logs
+*.log
+/log/*
+
+# Temp files
+/tmp/*
+!/tmp/.keep
+
+# PID files
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Database
+/db/*.sqlite3
+/db/*.sqlite3-journal
+/db/*.sqlite3.shm
+/db/*.sqlite3.wal
+
+# Credentials
+/config/credentials/*.key
+/config/master.key
+
+# Assets
+/public/assets
+/public/packs
+/node_modules
+yarn-error.log
+.yarn-integrity
+
+# System
+.DS_Store
+*.swp
+*.swo
+
+# Env
+.env
+.env.*

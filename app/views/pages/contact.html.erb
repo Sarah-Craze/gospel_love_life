@@ -1,0 +1,152 @@
+<% content_for :title, "Contact — Gospel Love Life" %>
+
+<main class="pt-32 pb-32 relative overflow-hidden">
+  <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+  <div class="absolute bottom-0 -left-24 w-64 h-64 bg-secondary/10 rounded-full blur-[100px]"></div>
+
+  <div class="max-w-max-width mx-auto px-5 md:px-margin-desktop relative z-10">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary/10 text-primary mb-6 animate-pulse">
+        <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        <span class="font-label-md text-label-md">Divine Excellence in Sound</span>
+      </div>
+      <h1 class="font-display-lg text-display-lg md:text-[56px] md:leading-[64px] text-on-surface mb-6">
+        Réservez votre<br/><span class="italic text-primary">Moment Sacré</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Partagez-nous votre projet et nous vous proposerons une expérience gospel sur mesure, pensée pour sublimer votre événement.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+
+      <!-- Contact Form -->
+      <div class="md:col-span-2 glass-card rounded-3xl p-8 md:p-12">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">Votre demande</h2>
+        <form class="space-y-6" onsubmit="handleSubmit(event)">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="first_name">Prénom</label>
+              <input id="first_name" type="text" placeholder="Marie"
+                     class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md placeholder-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"/>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="last_name">Nom</label>
+              <input id="last_name" type="text" placeholder="Dupont"
+                     class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md placeholder-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"/>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="email">Adresse e-mail</label>
+            <input id="email" type="email" placeholder="marie@example.com"
+                   class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md placeholder-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"/>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="phone">Téléphone</label>
+            <input id="phone" type="tel" placeholder="+33 6 00 00 00 00"
+                   class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md placeholder-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"/>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="event_type">Type de prestation</label>
+            <select id="event_type"
+                    class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer">
+              <option value="">Choisissez une prestation</option>
+              <option>Mariage</option>
+              <option>Cérémonie Laïque</option>
+              <option>Concert Public</option>
+              <option>Cocktail Dinatoire</option>
+              <option>DJ Live Set</option>
+              <option>Tournage / Studio</option>
+              <option>Animation Commerciale</option>
+              <option>Noël</option>
+              <option>Obsèques</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="event_date">Date de l'événement</label>
+            <input id="event_date" type="date"
+                   class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"/>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="message">Votre message</label>
+            <textarea id="message" rows="5" placeholder="Décrivez votre événement, le lieu, le nombre d'invités, vos attentes…"
+                      class="w-full px-5 py-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface font-body-md placeholder-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"></textarea>
+          </div>
+          <button type="submit"
+                  class="w-full mauve-gradient-bg text-white px-8 py-4 rounded-full font-label-md text-label-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            Envoyer ma demande
+            <span class="material-symbols-outlined text-sm">send</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Sidebar Info -->
+      <div class="flex flex-col gap-6">
+        <!-- Quote -->
+        <div class="glass-card rounded-3xl p-8">
+          <span class="material-symbols-outlined text-primary text-4xl mb-4 block">mic_external_on</span>
+          <blockquote class="font-headline-lg text-2xl italic text-on-surface leading-snug">
+            "Where sound meets the soul, divine moments are born."
+          </blockquote>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="glass-card rounded-3xl p-8 flex flex-col gap-5">
+          <h3 class="font-headline-lg text-xl text-on-surface mb-2">Coordonnées</h3>
+          <% [
+            { icon: "mail", label: "Email", value: "contact@gospellovelife.fr" },
+            { icon: "phone", label: "Téléphone", value: "+33 1 00 00 00 00" },
+            { icon: "location_on", label: "Région", value: "Île-de-France & toute la France" },
+          ].each do |info| %>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary text-sm"><%= info[:icon] %></span>
+              </div>
+              <div>
+                <p class="font-label-md text-label-md text-on-surface-variant"><%= info[:label] %></p>
+                <p class="font-body-md text-on-surface"><%= info[:value] %></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Social -->
+        <div class="glass-card rounded-3xl p-8">
+          <h3 class="font-headline-lg text-xl text-on-surface mb-6">Suivez-nous</h3>
+          <div class="flex flex-col gap-3">
+            <% [
+              { icon: "play_circle", label: "YouTube",   handle: "@GospelLoveLife",     url: "https://www.youtube.com/@GospelLoveLife" },
+              { icon: "camera_alt",  label: "Instagram", handle: "@gospel_love_life",   url: "https://www.instagram.com/gospel_love_life/" },
+              { icon: "thumb_up",    label: "Facebook",  handle: "Gospel Love Life",    url: "https://www.facebook.com/GospelLoveLife" },
+            ].each do |social| %>
+              <a href="<%= social[:url] %>" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors cursor-pointer group">
+                <span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors"><%= social[:icon] %></span>
+                <div>
+                  <p class="font-label-md text-label-md text-on-surface"><%= social[:label] %></p>
+                  <p class="font-body-md text-sm text-on-surface-variant"><%= social[:handle] %></p>
+                </div>
+              </a>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">autorenew</span> Envoi en cours…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;">check_circle</span> Message envoyé !';
+      btn.classList.remove('mauve-gradient-bg');
+      btn.classList.add('bg-green-500');
+    }, 1500);
+  }
+</script>

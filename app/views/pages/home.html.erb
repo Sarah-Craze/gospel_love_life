@@ -1,0 +1,100 @@
+<% content_for :title, "Gospel Love Life — Accueil" %>
+
+<main class="pt-24 pb-32">
+  <!-- Background halos -->
+  <div class="mauve-halo top-[-10%] left-[-10%]"></div>
+  <div class="mauve-halo bottom-[-10%] right-[-10%]"></div>
+
+  <!-- Hero Section -->
+  <section class="relative px-5 md:px-margin-desktop py-20 md:py-32 flex flex-col items-center text-center max-w-max-width mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary/10 text-primary mb-8 animate-pulse">
+      <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+      <span class="font-label-md text-label-md">Une Expérience Spirituelle Unique</span>
+    </div>
+    <h1 class="font-display-lg text-display-lg md:text-[64px] md:leading-[72px] text-on-surface max-w-4xl mb-8">
+      Élevez vos moments les plus précieux par la
+      <span class="italic text-primary">puissance du Gospel</span>.
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+      Gospel Love Life transforme vos cérémonies en voyages émotionnels profonds, portés par des voix d'exception et une ferveur authentique.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <%= link_to contact_path, class: "px-8 py-4 rounded-full bg-gradient-to-r from-[#a855f7] to-[#ec4899] text-white font-label-md text-label-md shadow-lg shadow-primary/20 hover:scale-105 transition-transform cursor-pointer" do %>
+        Réserver
+      <% end %>
+      <%= link_to prestations_path, class: "px-8 py-4 rounded-full border border-primary/30 bg-white/50 backdrop-blur-md text-primary font-label-md text-label-md hover:bg-primary/5 transition-colors cursor-pointer" do %>
+        Découvrir
+      <% end %>
+    </div>
+    <div class="mt-20 w-full rounded-3xl overflow-hidden glass-card aspect-video relative group">
+      <img alt="Concert Gospel Love Life"
+           class="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+           src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE9ls_eAbTGUBHh7wHP5H51l00Rvlcx-88OHk45rD_t7HxlS3uhkpPum8p5BPgOn8cSjHI_gPSsuuHLekZ2FvDgVcdrJsJ9kU3Y_1YXgXEuyK_wGc_0RRFQHQtJV_X87BOGGosh_tWi_svVEee2h0NybAB3UxNjR8vM8p65eeyYHu0Fgn6-epJ9p3A0h6Mco7X8c2rW4SiWmTGSisJt1jk0BwswTb4i1fF5luhm9RetWh-jBmwxykgPaB_cdxFSJOJzXmIte3arQ"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent"></div>
+      <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div class="w-20 h-20 bg-primary/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 scale-90 group-hover:scale-100 transition-transform">
+          <span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Cards -->
+  <section class="px-5 md:px-margin-desktop py-20 max-w-max-width mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+      <div class="max-w-xl">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Nos Prestations Spirituelles</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Chaque voix est une prière, chaque mélodie un pont entre le ciel et la terre.</p>
+      </div>
+      <%= link_to prestations_path, class: "text-primary font-label-md text-label-md flex items-center gap-2 hover:gap-3 transition-all cursor-pointer" do %>
+        Voir tout <span class="material-symbols-outlined">arrow_forward</span>
+      <% end %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <% [
+        { icon: "favorite", icon_bg: "bg-secondary-fixed/50", icon_color: "text-secondary",
+          title: "Mariages", fill: "1",
+          desc: "Unies par l'émotion, nos chorales subliment votre engagement solennel.",
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCf1s2y-H5R7aK2ikk0FaophepiVU89vxnVs6-cfPMWTFVRHvH0B6ty_JfG3cW4kH77r3OTSaMyuGcVI2LnAGMs5wIYcIqo5wFAxfGfljYbOszTK8Np3okirLkQ_32AupIrVPjVrDhSlt4pUdCALZiH1S7ix0Pi_2mXM-XWJJSPIzo2JaENJ3-_y1HvJYT0itKjeY0aw_ajTaMSv6xWZAVFapVZzpYCh1XzrJMU8mDh8JgA7RGaDtQUo67bhBM-CQyxEuvKnTAHSg",
+          alt: "Mariage Gospel" },
+        { icon: "auto_awesome", icon_bg: "bg-tertiary-fixed/50", icon_color: "text-tertiary",
+          title: "Cérémonies Laïques", fill: "1",
+          desc: "Une dimension sacrée et personnalisée pour célébrer l'essentiel.",
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAAWR_hCmbEvhKEJn4ipxMBqHKT_NnHwOu6Df_y_nJuer8ozEYsDSb0MqidemkkYhBIbVEDkHd-ltoGwuszAqzvAQixZfblXsvXNhLgJzcA2AiDUX4gwpLyl6S1QdjNMkV8KRT_eQDHzEXqTPpYPpETf78BeiJZ3rzeSOhkWAVIOOImFTWeTstF53TCWnu5SKIFhEuaOeSIL_WTfpe0c5oT8r70s5i6GZ7256YMtWkx_2r9XFmlHgGOHlwEmEtQrXLVkhQjKuClzw",
+          alt: "Cérémonie Laïque" },
+        { icon: "theater_comedy", icon_bg: "bg-primary-fixed/50", icon_color: "text-primary",
+          title: "Concerts", fill: "1",
+          desc: "La puissance brute du Gospel pour des événements culturels marquants.",
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDmli4A9gVF0AKPfitq9ZQK60BGSW32bqUFlE2qra8GXrJEPQLr4J83-NEqHq0-1ssrEYb3nwehBnAIrwVsyU2svdwSx7W7VcX0CIkk7hVKY7oNLrdfe4jx44ZY6agEIpIIuHxH0rigfs-nOQurgtTvPmdf1oBwIO8Sw6JiZitNHjo2kfoAbpSuYuLMnWD9MivaP0et9N4V5k_9SWS0xhEkKb3k5UbJRh3M69IMfRgNk_IfaG4EaYo2tKLIdMsjymygJ9s2i2eyNA",
+          alt: "Concert Gospel" },
+      ].each do |card| %>
+        <div class="glass-card rounded-[32px] p-8 flex flex-col items-start transition-all hover:-translate-y-2 cursor-pointer">
+          <div class="w-16 h-16 rounded-2xl <%= card[:icon_bg] %> flex items-center justify-center <%= card[:icon_color] %> mb-8">
+            <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' <%= card[:fill] %>"><%= card[:icon] %></span>
+          </div>
+          <h3 class="font-headline-lg text-headline-lg text-on-surface mb-4"><%= card[:title] %></h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-8"><%= card[:desc] %></p>
+          <div class="mt-auto w-full h-48 rounded-2xl overflow-hidden mb-6">
+            <img alt="<%= card[:alt] %>" class="w-full h-full object-cover" src="<%= card[:img] %>"/>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Spiritual Quote -->
+  <section class="my-20 bg-primary-container relative overflow-hidden">
+    <div class="absolute inset-0 bg-primary opacity-20 mix-blend-overlay"></div>
+    <div class="px-5 md:px-margin-desktop py-24 md:py-40 max-w-4xl mx-auto text-center relative z-10">
+      <span class="material-symbols-outlined text-on-primary-container text-6xl mb-8 block opacity-40">format_quote</span>
+      <blockquote class="font-display-lg text-[36px] md:text-[48px] leading-tight text-on-primary-container italic mb-12">
+        "Le Gospel n'est pas seulement un son, c'est un souffle qui traverse le cœur pour éveiller l'âme à la joie pure."
+      </blockquote>
+      <cite class="font-label-md text-label-md text-primary-fixed block not-italic tracking-widest uppercase">
+        — Gospel Love Life Agency
+      </cite>
+    </div>
+    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-secondary rounded-full blur-[100px] opacity-30"></div>
+  </section>
+</main>
